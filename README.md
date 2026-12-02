@@ -77,7 +77,7 @@ before returning an answer.
 - **Evaluation Suite** -- DeepEval and RAGAS benchmarks measuring faithfulness, relevancy, and groundedness.
 - **MCP Server** -- Model Context Protocol integration for IDE tools (Claude Code, Cursor, VS Code).
 - **Streamlit Dashboard** -- Web UI for querying, document ingestion, knowledge graph statistics, and system health monitoring.
-- **85 Unit Tests** passing across 10 test files.
+- **330+ unit tests** across 24 test files.
 
 ---
 
@@ -254,7 +254,7 @@ graphmind/
 │   ├── llm_router.py               # Multi-provider LLM routing with fallback
 │   └── schemas.py                   # 13 shared Pydantic models
 ├── tests/
-│   ├── unit/                        # 85 unit tests across 10 files
+│   ├── unit/                        # 330+ unit tests across 24 files
 │   │   ├── test_agents.py
 │   │   ├── test_chunker.py
 │   │   ├── test_config.py
@@ -279,7 +279,7 @@ graphmind/
 ### Testing
 
 ```bash
-# Run all unit tests (85 tests across 10 files)
+# Run all unit tests (330+ tests across 24 files)
 make test
 
 # Run with coverage report
