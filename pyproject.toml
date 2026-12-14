@@ -35,7 +35,7 @@ dependencies = [
     # Embeddings
     "ollama>=0.4.0,<1.0",
     # Document processing
-    "unstructured[pdf,md]>=0.16.0,<1.0",
+    "unstructured[pdf,md]>=0.24.1,<1.0",  # >=0.24.1: PYSEC-2026-3930, CVE-2026-104250
     "pymupdf>=1.25.0,<2.0",
     # Observability
     "langfuse>=2.56.0,<3.0",
