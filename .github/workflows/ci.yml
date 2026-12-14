@@ -127,9 +127,12 @@ jobs:
         run: uv pip compile pyproject.toml -o /tmp/requirements.txt
 
       - name: Run pip-audit
+        # CVE-2026-112940 (filelock SQLite lock): the fixed release needs filelock 4, which unstructured<0.27.37 forbids,
+        # and unstructured>=0.27.37 needs wrapt 2, which langfuse 2.x forbids; the lock directory is not shared here.
         # PYSEC-2026-3476/4066/4070 affect the LiteLLM proxy server; GraphMind only uses the litellm SDK through CrewAI (frozen)
         run: |
           pip-audit --strict --desc on -r /tmp/requirements.txt \
+            --ignore-vuln CVE-2026-112940 \
             --ignore-vuln PYSEC-2026-3476 \
             --ignore-vuln PYSEC-2026-4066 \
             --ignore-vuln PYSEC-2026-4070 \
